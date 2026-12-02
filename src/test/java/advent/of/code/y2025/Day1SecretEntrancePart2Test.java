@@ -2,12 +2,9 @@ package advent.of.code.y2025;
 
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Scanner;
 
+import static advent.of.code.InputReader.readLines;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class Day1SecretEntrancePart2Test {
@@ -67,7 +64,7 @@ class Day1SecretEntrancePart2Test {
     void shouldSolvePuzzle_puzzle() {
 
         // Given
-        List<String> input = getLargeInput();
+        List<String> input = readLines("advent-of-code-2025/day1/input.txt", String::valueOf);
 
         // When
         int result = subject.solvePuzzle(input);
@@ -75,20 +72,5 @@ class Day1SecretEntrancePart2Test {
         // Then
         assertThat(result)
                 .isEqualTo(5872);
-    }
-
-    private static List<String> getLargeInput() {
-        File file = new File("src/test/resources/advent-of-code-2025/day1/input.txt");
-        List<String> input = new LinkedList<>();
-        try (Scanner myReader = new Scanner(file)) {
-            while (myReader.hasNextLine()) {
-                String data = myReader.nextLine();
-                input.add(data);
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("An error occurred.");
-            e.printStackTrace();
-        }
-        return input;
     }
 }
