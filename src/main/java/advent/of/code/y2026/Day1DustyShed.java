@@ -11,24 +11,22 @@ import static java.util.stream.Collectors.groupingBy;
 public class Day1DustyShed {
 
     public long threeMostCommonIdsMultiplied(List<Long> ids) {
-        return topElements(ids, Comparator.reverseOrder(), 3);
+        return topElementsMultiplied(ids, Comparator.reverseOrder(), 3);
     }
 
     public long threeLeastCommonIdsMultiplied(List<Long> ids) {
-        return topElements(ids, Comparator.naturalOrder(), 3);
+        return topElementsMultiplied(ids, Comparator.naturalOrder(), 3);
     }
 
-    public long topElements(List<Long> ids, Comparator<Long> comparator, int maxSize) {
+    private long topElementsMultiplied(List<Long> ids, Comparator<Long> comparator, int maxSize) {
 
         return ids.stream()
                 .collect(groupingBy(identity(), counting()))
                 .entrySet()
                 .stream()
-                .sorted((o1, o2) -> comparator.compare(o1.getValue(), o2.getValue()))
+                .sorted(Map.Entry.comparingByValue(comparator))
                 .limit(maxSize)
                 .map(Map.Entry::getKey)
-                .reduce(1L, (aLong, aLong2) -> aLong * aLong2);
+                .reduce(1L, (a, b) -> a * b);
     }
-
-
 }
