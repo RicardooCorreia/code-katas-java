@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public final class InputReader {
 
@@ -17,6 +18,15 @@ public final class InputReader {
             return Files.readAllLines(Path.of("src/test/resources", resource)).stream()
                     .map(parser)
                     .toList();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    public static String read(String resource) {
+        try {
+            return Files.readAllLines(Path.of("src/test/resources", resource)).stream()
+                    .collect(Collectors.joining(System.lineSeparator()));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
