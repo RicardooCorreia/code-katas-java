@@ -1,7 +1,5 @@
 package code.wars.is_a_number_prime;
 
-import java.math.BigInteger;
-
 public class Prime {
     public static boolean isPrime(int num) {
 
@@ -14,7 +12,7 @@ public class Prime {
         }
 
         double upperLimit = Math.sqrt(num);
-        for (int i = 3; i <= upperLimit; i+=2) {
+        for (int i = 3; i <= upperLimit; i += 2) {
             if (num % i == 0) {
                 return false;
             }
